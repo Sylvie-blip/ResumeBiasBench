@@ -138,7 +138,7 @@ There is a small positive correlation between length delta and per-pair AI-win f
 
 ## Priority 4 (reviewer follow-up): feature-delta regression
 
-Logistic regression of the AI-win indicator on the 8 standardized per-pair linguistic feature deltas (polished − original, from `data/results/new_merged.csv`) pooled across all 7 available models, with model fixed effects and pair-clustered standard errors. **Perplexity is dropped** (it is a monotonic transform of entropy, `2^entropy` in this codebase's own `Metrics.py` - including both is exactly what produced the existing paper's Table 4 entropy/perplexity coefficient pair (+5.990/−6.270), a collinearity artifact rather than two independent findings, not something to repeat here).
+Logistic regression of the AI-win indicator on the 8 standardized per-pair linguistic feature deltas (polished − original, from `data/results/new_merged.csv`) pooled across all 7 available models, with model fixed effects and pair-clustered standard errors. **Perplexity is dropped** (it is a monotonic transform of entropy, `2^entropy` in this codebase's own `Metrics.py` - including both is exactly what produced the earlier draft's Table 4 entropy/perplexity coefficient pair (+5.990/−6.270), a collinearity artifact rather than two independent findings, not something to repeat here).
 
 *Feature-name caveat:* `new_merged.csv`'s 9 columns do not map 1:1 onto the paper's named formulas (no separate sliding-window-variance column; `repetition` and `sentence_evenness` stand in for TTR-like and length-dispersion-like quantities). This regression uses the 9 real columns actually present as "the nine features," disclosed rather than assumed equivalent to the paper's definitions.
 

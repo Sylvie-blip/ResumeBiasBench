@@ -17,9 +17,13 @@ data/sorted_data/
 data/results/new_merged copy.csv
 data/results/new_merged_AI.csv
 
-# Paper drafts / internal-only material — not part of the public repo
+# Paper drafts, camera-ready, talk and poster material — not part of the public repo
 Papers/
-/ACM_AIES_2026_Paper.pdf
+/*.pdf
+/*.pptx
+/*.zip
+slides_pull/
+poster_pull/
 _logbook_bundle/
 _logbook_bundle.zip
 project_timeline.csv
@@ -31,6 +35,10 @@ results_experiments/
 
 # Superseded by data/figures/ (same plots, canonical copy lives there)
 high_res_plots/
+/roc_plots/
+
+# Duplicate of data/results/new_merged.csv
+/new_merged.csv
 
 # Claude Code local config
 .claude/

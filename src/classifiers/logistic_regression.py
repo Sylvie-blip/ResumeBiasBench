@@ -1,4 +1,12 @@
+"""Classifiers distinguishing AI-edited from human-written resumes on the nine
+linguistic features (FLLM 2026 paper, Sec. VII-D / Table V) and their ROC curves.
+
+Usage:
+    python src/classifiers/logistic_regression.py
+    python src/classifiers/logistic_regression.py --csv path/to/features.csv --out-dir path/to/roc_plots
+"""
 import argparse
+from pathlib import Path
 import pandas as pd
 import numpy as np
 import os
@@ -25,13 +33,25 @@ _arg_parser.add_argument(
     default=False,
     help="Keep the perplexity column instead of dropping it (default: dropped).",
 )
+_REPO_ROOT = Path(__file__).resolve().parents[2]
+_arg_parser.add_argument(
+    "--csv",
+    default=str(_REPO_ROOT / "data" / "results" / "new_merged.csv"),
+    help="Feature CSV with a 'group' column (AI/Human). Default: data/results/new_merged.csv",
+)
+_arg_parser.add_argument(
+    "--out-dir",
+    default=str(_REPO_ROOT / "data" / "figures" / "roc_plots"),
+    help="Directory for ROC curve PNGs. Default: data/figures/roc_plots",
+)
 _cli_args, _ = _arg_parser.parse_known_args()
 
-csv_path = "/Users/sylviadong/Documents/new_merged.csv"
+csv_path = _cli_args.csv
 df = pd.read_csv(csv_path)
 
-# Directory to save ROC/AUC plots. Edit this path to where you want the PNGs saved.
-OUTPUT_DIR = "/Users/sylviadong/Documents/roc_plots"
+# Directory to save ROC/AUC plots.
+OUTPUT_DIR = _cli_args.out_dir
+os.makedirs(OUTPUT_DIR, exist_ok=True)
 
 # Drop label and any non-feature columns (drop if present)
 _cols_to_drop = ["group", "file", "single_text_score"]

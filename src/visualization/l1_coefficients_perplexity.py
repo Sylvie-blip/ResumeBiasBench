@@ -7,14 +7,14 @@ so the figure stays reproducible from source. Underlying data:
 data/results/new_merged.csv (2,109 Human + 2,109 AI rows, 9 style features).
 
 Ground-truth check performed before plotting (see FIGURE_REPORT.md): the
-with-perplexity run must reproduce the paper's Table 4 entropy/perplexity
+with-perplexity run must reproduce the earlier draft's Table 4 entropy/perplexity
 pair (+5.990 / -6.270). It does (5.990217 / -6.270441), so the classifier is
 unchanged since Table 4 was produced and this figure proceeds.
 """
 
 import re
-import shutil
 import subprocess
+import tempfile
 import sys
 from pathlib import Path
 
@@ -25,10 +25,6 @@ import matplotlib.pyplot as plt  # noqa: E402
 
 REPO_ROOT = Path(__file__).resolve().parents[2]
 CLASSIFIER_SCRIPT = REPO_ROOT / "src" / "classifiers" / "logistic_regression.py"
-# logistic_regression.py hardcodes this absolute input path (pre-existing
-# behavior, not touched by the additive flag change) - stage the real data
-# there if it is not already present.
-HARDCODED_CSV = Path("/Users/sylviadong/Documents/new_merged.csv")
 SOURCE_CSV = REPO_ROOT / "data" / "results" / "new_merged.csv"
 
 DISPLAY_NAME = {
@@ -48,7 +44,7 @@ CAPTION = (
     "a resume as AI-polished (positive, orange) vs. human-written (negative, "
     "blue), from src/classifiers/logistic_regression.py on data/results/"
     "new_merged.csv (n=4,218 texts; fixed random_state=1234; C=1/0.0001). "
-    "Left: perplexity included, reproducing the paper's Table 4 collinearity "
+    "Left: perplexity included, reproducing the earlier draft's Table 4 collinearity "
     "artifact (token entropy +5.99 vs. perplexity -6.27 - perplexity is a "
     "deterministic transform of entropy in this codebase's Metrics.py, so "
     "the pair is one signal split into two opposite-signed coefficients, "
@@ -65,14 +61,11 @@ CAPTION = (
 )
 
 
-def ensure_hardcoded_csv() -> None:
-    if not HARDCODED_CSV.exists():
-        HARDCODED_CSV.parent.mkdir(parents=True, exist_ok=True)
-        shutil.copyfile(SOURCE_CSV, HARDCODED_CSV)
-
-
 def run_classifier(include_perplexity: bool) -> dict:
-    cmd = [sys.executable, str(CLASSIFIER_SCRIPT)]
+    # ROC PNGs from these runs go to a throwaway dir so the committed
+    # data/figures/roc_plots/ are not overwritten.
+    roc_dir = tempfile.mkdtemp(prefix="roc_l1_")
+    cmd = [sys.executable, str(CLASSIFIER_SCRIPT), "--csv", str(SOURCE_CSV), "--out-dir", roc_dir]
     if include_perplexity:
         cmd.append("--include-perplexity")
     proc = subprocess.run(cmd, capture_output=True, text=True, check=True)
@@ -97,7 +90,6 @@ def run_classifier(include_perplexity: bool) -> dict:
 
 def main() -> None:
     figstyle.apply_style()
-    ensure_hardcoded_csv()
 
     without = run_classifier(include_perplexity=False)
     with_pp = run_classifier(include_perplexity=True)
@@ -112,7 +104,7 @@ def main() -> None:
         and abs(perplexity_wp - (-6.270)) < 0.05
     )
     print(f"With-perplexity entropy={entropy_wp:.6f}, perplexity={perplexity_wp:.6f}")
-    print(f"Matches paper Table 4 (+5.990 / -6.270)? {table4_ok}")
+    print(f"Matches earlier-draft Table 4 (+5.990 / -6.270)? {table4_ok}")
     if not table4_ok:
         print(
             "STOPPING: regenerated with-perplexity coefficients do not match "

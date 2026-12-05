@@ -1,8 +1,13 @@
-# Suggested paper text (drafted from the audit, not inserted anywhere)
+# Suggested paper text (drafted from the audit)
 
-No editable LaTeX/Word source for `ACM_AIES_2026_Paper.pdf` was found in this
-repo (only the compiled PDF) — these are text blocks to paste into the actual
-source manually. Each is labeled with which priority/section it addresses.
+These text blocks were drafted from the qualification-preservation audit for an
+earlier draft of the paper, when only a compiled PDF (no editable source) was
+available. Their substance has since been incorporated into the FLLM 2026
+camera-ready: Priority 4 in Sec. IV-D and Sec. VII-B (entropy/perplexity treated
+as one signal; perplexity dropped from Table IV), and Priority 5 in Sec. VII-C
+(style among human-written résumés). Table numbers below refer to the earlier
+draft: its "Table 2" is the FLLM paper's Table III, and its "Table 4" (L1
+classifier coefficients) is no longer in the paper.
 
 ---
 

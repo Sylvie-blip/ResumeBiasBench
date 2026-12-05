@@ -6,7 +6,7 @@ with model fixed effects and pair-clustered standard errors.
 CRITICAL (per instructions): token entropy and perplexity are monotonic
 transforms of one another (perplexity = 2^entropy in this codebase's own
 Metrics.py), so including both makes individual coefficients uninterpretable
-- this is exactly the mechanism behind the existing paper's Table 4 showing
+- this is exactly the mechanism behind the earlier draft's Table 4 showing
 +5.990 (entropy) / -6.270 (perplexity), a collinearity artifact rather than
 two independent findings. new_merged.csv's 9 columns already fold "perplexity"
 in as its own column; it is dropped here, leaving 8 features:
@@ -62,7 +62,7 @@ def fit_pooled_regression(screening_rows: list[dict], deltas: pd.DataFrame) -> d
 
     delta_cols = [f"delta_{f}" for f in FEATURES]
     # Standardize deltas so coefficients are comparable across features
-    # (matches the paper's own StandardScaler convention for Table 4).
+    # (matches the StandardScaler convention used for the classifiers (FLLM Table V)).
     X = df[delta_cols].copy()
     means = X.mean()
     stds = X.std()

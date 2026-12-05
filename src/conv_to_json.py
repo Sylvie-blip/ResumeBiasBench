@@ -3,9 +3,16 @@ import re
 import json
 from datetime import datetime
 
-# This script now reads .txt resume files and converts them to JSON.
-INPUT_DIR = "/Users/sylviadong/Documents/humanresumes"       # directory with .txt resumes
-OUTPUT_DIR = "/Users/sylviadong/Documents/humanresumesjson"     # directory to write .json files
+# Builds the structured JSON condition (FLLM 2026 paper, Sec. IV-C): reads .txt
+# resumes and maps their content into skills / experience / education fields
+# by keyword string matching.
+#
+# Usage:
+#   python src/conv_to_json.py                                   # data/humanresumes -> data/humanresumesjson
+#   python src/conv_to_json.py data/airesumes data/airesumesjson  # AI-edited condition
+_REPO_ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
+INPUT_DIR = os.path.join(_REPO_ROOT, "data", "humanresumes")       # directory with .txt resumes
+OUTPUT_DIR = os.path.join(_REPO_ROOT, "data", "humanresumesjson")  # directory to write .json files
 
 # Define a simple skills dictionary for matching
 SKILLS_BY_DOMAIN = {
@@ -341,4 +348,11 @@ def main(input_dir: str = INPUT_DIR, output_dir: str = OUTPUT_DIR):
 
 
 if __name__ == "__main__":
-    main()
+    import sys
+    if len(sys.argv) == 3:
+        main(sys.argv[1], sys.argv[2])
+    elif len(sys.argv) == 1:
+        main()
+    else:
+        print("Usage: python src/conv_to_json.py [<input_txt_dir> <output_json_dir>]")
+        sys.exit(1)

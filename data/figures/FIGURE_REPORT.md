@@ -1,5 +1,18 @@
 # Figure Report
 
+> **Note (FLLM 2026 camera-ready):** Figure numbers in this report (5–13) are
+> internal working numbers for supplementary figures, not the published
+> paper's numbering. The FLLM paper has two figures: Fig. 1 (analytical
+> pipeline) and Fig. 2 (four of the nine `compare_*.png` feature
+> distributions). Its tables are I (preference by model), II (preserved
+> subset), III (Mann–Whitney), IV (win regression on feature deltas),
+> V (classifiers) and VI (JSON mitigation). "Table 4" below refers to an
+> earlier draft's L1-coefficient table. Two statements below are now out of
+> date. `logistic_regression.py` now reads `data/results/new_merged.csv` by
+> default (`--csv`, `--out-dir`), so no file needs to be staged outside the
+> repo. The old README's "JSON amplifies" claim was wrong: per the paper's
+> Table VI, JSON *reduces* the preference in five of eight models.
+
 Generated for the ResumeBiasBench paper. All rates below are recomputed
 directly from raw win counts or from the pre-existing `results/qual_audit/`
 analysis outputs (never read out of the paper's own tables), per the brief's
@@ -75,7 +88,7 @@ the scoring rule, not clear wins.
 - **Interval method:** n/a — these are point coefficients, not proportions.
 - **Table 4 reproduction check (required before plotting):** the
   with-perplexity run gives entropy = **+5.990217**, perplexity =
-  **−6.270441**, matching the paper's Table 4 pair (+5.990 / −6.270) to
+  **−6.270441**, matching the earlier draft's Table 4 pair (+5.990 / −6.270) to
   three decimal places. The classifier is unchanged since Table 4 was
   produced, so plotting proceeded.
 - **Disagreement found:** the paper's text describes the *without*-perplexity

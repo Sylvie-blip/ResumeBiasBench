@@ -303,7 +303,7 @@ def build_summary_md(screening_stage, scores_stage, sample, payoff, composition,
         "pooled across all 7 available models, with model fixed effects and pair-clustered "
         "standard errors. **Perplexity is dropped** (it is a monotonic transform of entropy, "
         "`2^entropy` in this codebase's own `Metrics.py` - including both is exactly what "
-        "produced the existing paper's Table 4 entropy/perplexity coefficient pair "
+        "produced the earlier draft's Table 4 entropy/perplexity coefficient pair "
         "(+5.990/−6.270), a collinearity artifact rather than two independent findings, not "
         "something to repeat here).\n"
     )
